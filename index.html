@@ -11,7 +11,7 @@ background-image:url("snfbsknrsm1.png");
 background-size:cover;
 background-repeat: no-repeat;
         }
-        #ayr1{
+        #ayr1, #kzd2{
             display: none;
         }
         #a1,#a2,#a3,#a4,#a5,#a6,#a7,#a8, #a9, #a10, #tnfs{
@@ -277,10 +277,13 @@ background-repeat: no-repeat;
         <p id="bcvp">Berfin Hoca: Efendim Huzeyfeciğim.</p>
     </div>
     <div id="adiv">
+        <div id="kzmd1">
         <button onclick="AS1()">Onu Tacettin hocaya şikayet et.</button>
         <button onclick="AS2()">Hocam Tarık bin Ziyad'ın Bağdat seferini anlamadım.</button>
         <button onclick="AS3()">Hocam Siz çok iyi bir hocasınız.</button>
         <button onclick="SR3()">Görüşürüz Hocam</button>
+        </div>
+        <button onclick="OZR1()" id="kzd2">Özür dilerim hocam. (-4 itibar)</button>
         <p id="acvp">Abdurrahman Hoca: Noldu.</p>
     </div>
 <script>
@@ -703,6 +706,15 @@ oy -= 4;
         document.getElementById("hi").innerHTML = hi + "%";
             document.getElementById("acvp").innerHTML = "Abdurrahman Hoca: Sağol huzeyfe.";
             document.getElementById("fcvp").innerHTML = "Furkan: Huzeyfe ne dedin sen!";
+    }
+    function OZR1(){
+        var tiklama = new Audio("tiklama.mp3");
+tiklama.play();
+        it -= 4;
+        kzm1 = "yk";
+        document.getElementById("it").innerHTML = it;
+            document.getElementById("acvp").innerHTML = "Abdurrahman Hoca: Bİ DAHA OLMASIN.";
+            document.getElementById("fcvp").innerHTML = "Furkan: Huzeyfe o nerden buldu Abdurrahman hoca?bende az daha disipline gidiyordum";
     }
     function FS1(){
         var tiklama = new Audio("tiklama.mp3");
@@ -1268,10 +1280,10 @@ tiklama.play();
         document.getElementById("fdiv").style.display = "none";
         if (öi >= 80){
             document.getElementById("ocvp").innerHTML = "Ömer: Ooo eski düşman hoş geldin :)";
-        document.getElementById("krmk").style.display = "block";
+        document.getElementById("krmk").style.display = "none";
         document.getElementById("hhtk").style.display = "none";
         document.getElementById("yhtk").style.display = "none";
-        document.getElementById("omrk").style.display = "none";
+        document.getElementById("omrk").style.display = "block";
         document.getElementById("bdiv").style.display = "none";
         document.getElementById("mhtk").style.display = "none";
         document.getElementById("fdiv").style.display = "none";
@@ -1349,7 +1361,7 @@ tiklama.play();
         document.getElementById("hhtk").style.display = "none";
         document.getElementById("fdiv").style.display = "block";
         if (fa >= 80){
-            document.getElementById("ycvp").innerHTML = "Furkan:he ne diyon huzeyfe.";
+            document.getElementById("fcvp").innerHTML = "Furkan:he ne diyon huzeyfe.";
         document.getElementById("krmk").style.display = "block";
         document.getElementById("hhtk").style.display = "none";
         document.getElementById("yhtk").style.display = "none";
@@ -1375,14 +1387,26 @@ tiklama.play();
     function AB1(){
         var tiklama = new Audio("tiklama.mp3");
 tiklama.play();
+var random12 = Math.random();
         document.getElementById("krmk").style.display = "none";
         document.getElementById("omrk").style.display = "none";
         document.getElementById("mhtk").style.display = "none";
         document.getElementById("bdiv").style.display = "none";
         document.getElementById("yhtk").style.display = "none";
         document.getElementById("hhtk").style.display = "none";
-        document.getElementById("adiv").style.display = "block";
         document.getElementById("fdiv").style.display = "none";
+console.log("kzmd1: " + document.querySelector("#kzmd1") + " | kzd2: " + document.querySelector("#kzd2"));
+        if(kzm1 == "evt" && random12 < 0.5){
+document.getElementById("acvp").innerHTML = "Abdurrahman Hoca:HUZEYFE NİYE ARKAMDAN KONUŞUYAN LAN FURKANLA HE.";
+document.getElementById("adiv").style.display = "block";
+document.getElementById("kzmd1").style.display = "none";
+document.getElementById("kzd2").style.display = "inline-block";
+        }
+        else{
+            document.getElementById("adiv").style.display = "block";
+document.getElementById("kzmd1").style.display = "block";
+document.getElementById("kzd2").style.display = "none";
+        }
     }
     function S51(){
         var tiklama = new Audio("tiklama.mp3");
